@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIRASAT | Luxury North Indian Heritage & Ethnic Couture</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              DEFAULT: '#6B1D2F',
+              dark: '#4D1220',
+              light: '#8A283F',
+              muted: '#F4EAEB'
+            },
+            zari: {
+              DEFAULT: '#C5A059',
+              light: '#DFC389',
+              dark: '#9E7B36',
+              glow: 'rgba(197, 160, 89, 0.25)'
+            },
+            ivory: {
+              DEFAULT: '#FAF6F0',
+              warm: '#F3ECE1',
+              card: '#FFFFFF'
+            },
+            charcoal: {
+              DEFAULT: '#222222',
+              muted: '#5A5550'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'royal': '0 10px 40px -10px rgba(107, 29, 47, 0.12)',
+            'gold': '0 4px 20px rgba(197, 160, 89, 0.22)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle Indian Jali / Brocade Geometric Watermark Pattern */
+    .bg-jali-pattern {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(#C5A059 0.65px, transparent 0.65px), radial-gradient(#C5A059 0.65px, #FAF6F0 0.65px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .bg-maroon-pattern {
+      background-color: #6B1D2F;
+      background-image: radial-gradient(rgba(197, 160, 89, 0.18) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 9999px;
+    }
+
+    /* Hide scrollbar for clean horizontal tab scrolling on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Zari Gold Ornamental Divider */
+    .zari-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .zari-divider::before,
+    .zari-divider::after {
+      content: '';
+      height: 1px;
+      width: 48px;
+      background: linear-gradient(90deg, transparent, #C5A059, transparent);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-maroon selection:text-ivory overflow-x-hidden">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. Top Announcement Bar -->
+  <div class="bg-maroon text-ivory text-xs sm:text-sm py-2.5 px-4 border-b border-zari/30 relative z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <button onclick="prevAnnouncement()" class="text-zari-light hover:text-white p-1 hidden sm:block" aria-label="Previous announcement">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+      </button>
+      <p id="announcement-text" class="text-center mx-auto font-light tracking-wide">
+        ✦ Complimentary Pan-India Shipping & Custom Zari Tailoring on Festive Orders ✦
+      </p>
+      <button onclick="nextAnnouncement()" class="text-zari-light hover:text-white p-1 hidden sm:block" aria-label="Next announcement">
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-zari/25 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-charcoal hover:bg-ivory-warm focus:outline-none" aria-label="Open menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-10 h-10 rounded-full bg-maroon flex items-center justify-center border border-zari shadow-gold group-hover:scale-105 transition-transform">
+            <!-- Intricate Lotus / Paisley SVG Motif -->
+            <svg class="w-6 h-6 text-zari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3C12 3 8 8 8 13C8 15.5 9.8 17.5 12 18C14.2 17.5 16 15.5 16 13C16 8 12 3 12 3Z"/>
+              <path d="M12 18C8.5 18 4.5 15.5 3.5 11.5C6.5 11.5 9.5 13.5 12 18Z"/>
+              <path d="M12 18C15.5 18 19.5 15.5 20.5 11.5C17.5 11.5 14.5 13.5 12 18Z"/>
+              <circle cx="12" cy="20.5" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-2xl sm:text-3xl font-bold tracking-[0.14em] text-maroon leading-none">VIRASAT</span>
+            <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.28em] text-zari-dark font-medium mt-0.5">Royal Indian Couture</span>
+          </div>
+        </a>
+
+        <!-- Desktop Category Navigation -->
+        <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium">
+          <a href="#catalog" onclick="filterByNav('All')" class="text-charcoal hover:text-maroon transition-colors py-2 border-b-2 border-transparent hover:border-zari">Women</a>
+          <a href="#catalog" onclick="filterByNav(&quot;Men's Sherwanis&quot;)" class="text-charcoal hover:text-maroon transition-colors py-2 border-b-2 border-transparent hover:border-zari">Men</a>
+          <a href="#catalog" onclick="filterByNav('Bridal Lehengas')" class="text-charcoal hover:text-maroon transition-colors py-2 border-b-2 border-transparent hover:border-zari flex items-center gap-1">
+            Bridal & Festive
+            <span class="w-1.5 h-1.5 rounded-full bg-maroon"></span>
+          </a>
+          <a href="#heritage-crafts" class="text-charcoal hover:text-maroon transition-colors py-2 border-b-2 border-transparent hover:border-zari">Handlooms</a>
+          <a href="#artisan-story" class="text-charcoal hover:text-maroon transition-colors py-2 border-b-2 border-transparent hover:border-zari">Our Karigars</a>
+        </nav>
+
+        <!-- Search & Action Icons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Search Bar (Desktop) -->
+          <div class="hidden md:flex items-center bg-ivory-warm border border-zari/30 rounded-full px-3.5 py-1.5 focus-within:border-maroon focus-within:bg-white transition-all w-48 xl:w-60">
+            <i data-lucide="search" class="w-4 h-4 text-charcoal-muted shrink-0"></i>
+            <input 
+              type="text" 
+              id="desktop-search" 
+              oninput="handleSearch(this.value)"
+              placeholder="Search Banarasi, Zardozi..." 
+              class="bg-transparent border-none outline-none text-xs pl-2 w-full text-charcoal placeholder:text-charcoal-muted/70"
+            />
+          </div>
+
+          <!-- Mobile Search Trigger -->
+          <button onclick="toggleMobileSearch()" class="md:hidden p-2 rounded-full hover:bg-ivory-warm text-charcoal" aria-label="Search">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Wishlist Button -->
+          <button onclick="toggleWishlistModal()" class="relative p-2 rounded-full hover:bg-ivory-warm text-charcoal hover:text-maroon transition-colors" aria-label="Wishlist">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-zari text-charcoal text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Shopping Cart Drawer Trigger -->
+          <button onclick="openCartDrawer()" class="relative flex items-center gap-2 bg-maroon hover:bg-maroon-dark text-ivory px-3.5 py-2 rounded-full transition-all shadow-sm hover:shadow-royal" aria-label="Shopping Bag">
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-zari-light"></i>
+            <span class="text-xs font-medium hidden sm:inline">Bag</span>
+            <span id="cart-badge" class="bg-zari text-charcoal text-[11px] font-bold px-1.5 py-0.2 rounded-full min-w-[20px] text-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Expandable Bar -->
+      <div id="mobile-search-bar" class="hidden md:hidden pb-3">
+        <div class="flex items-center bg-ivory-warm border border-zari/40 rounded-full px-4 py-2">
+          <i data-lucide="search" class="w-4 h-4 text-charcoal-muted"></i>
+          <input 
+            type="text" 
+            id="mobile-search"
+            oninput="handleSearch(this.value)"
+            placeholder="Search Lehengas, Chikankari, Sherwanis..." 
+            class="bg-transparent border-none outline-none text-sm pl-2.5 w-full text-charcoal"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-b border-zari/30 px-6 py-5 space-y-3 shadow-lg">
+      <a href="#catalog" onclick="filterByNav('All'); toggleMobileMenu();" class="block py-2 text-base font-serif font-semibold text-charcoal hover:text-maroon border-b border-zari/15">Women's Couture</a>
+      <a href="#catalog" onclick="filterByNav(&quot;Men's Sherwanis&quot;); toggleMobileMenu();" class="block py-2 text-base font-serif font-semibold text-charcoal hover:text-maroon border-b border-zari/15">Men's Royal Sherwanis</a>
+      <a href="#catalog" onclick="filterByNav('Bridal Lehengas'); toggleMobileMenu();" class="block py-2 text-base font-serif font-semibold text-maroon border-b border-zari/15">Bridal & Festive '26</a>
+      <a href="#heritage-crafts" onclick="toggleMobileMenu()" class="block py-2 text-base font-serif font-semibold text-charcoal hover:text-maroon border-b border-zari/15">Heritage Handlooms</a>
+      <a href="#artisan-story" onclick="toggleMobileMenu()" class="block py-2 text-base font-serif font-semibold text-charcoal hover:text-maroon">Our Karigars</a>
+    </div>
+  </header>
+
+  <!-- 3. Hero Section: Full-Width Editorial Banner -->
+  <section class="relative overflow-hidden bg-maroon-dark text-ivory">
+    <!-- Background Editorial Image with Rich Maroon Vignette -->
+    <div class="absolute inset-0">
+      <img 
+        src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1920&q=85" 
+        onerror="this.src='https://placehold.co/1920x900/6B1D2F/C5A059?text=Virasat+Royal+North+Indian+Couture'"
+        alt="Royal North Indian Bridal Silk and Zardozi Embroidery" 
+        class="w-full h-full object-cover object-center opacity-45 scale-105 transition-transform duration-1000"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#2D0811]/95 via-maroon-dark/80 to-maroon-dark/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#2D0811] via-transparent to-transparent opacity-70"></div>
+    </div>
+
+    <!-- Decorative Zari Arch Border Frame -->
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
+      <div class="max-w-2xl space-y-6">
+        <!-- Heritage Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-maroon/80 border border-zari/50 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-zari animate-pulse"></span>
+          <span class="text-xs uppercase tracking-[0.25em] text-zari-light font-medium">Shahi Utsav Collection • Handcrafted in India</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] tracking-tight text-ivory">
+          Heirlooms Woven in <span class="italic text-zari-light font-normal">Pure Zari</span> & Royal Tradition
+        </h1>
+
+        <p class="text-ivory/85 text-base sm:text-lg font-light leading-relaxed max-w-xl">
+          From the sacred handlooms of Varanasi and intricate Chikankari ateliers of Lucknow to regal Zardozi bridal trousseaus—celebrate North India's timeless textile artistry.
+        </p>
+
+        <!-- Craft Highlight Tags -->
+        <div class="flex flex-wrap gap-2 pt-1 text-xs text-zari-light/90">
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-zari/25">Pure Katan Banarasi</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-zari/25">Lucknowi Chikankari</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-zari/25">Awadhi Zardozi</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-zari/25">Patiala Phulkari</span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-4 pt-4">
+          <a href="#catalog" class="inline-flex items-center gap-2.5 bg-zari hover:bg-zari-light text-charcoal font-semibold px-7 py-3.5 rounded-full transition-all shadow-gold hover:translate-y-[-2px]">
+            <span>Explore Festive Collection</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#heritage-crafts" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-zari/50 text-ivory hover:bg-white/10 transition-all text-sm font-medium">
+            <span>Discover Regional Crafts</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating Heritage Seal Card (Desktop) -->
+      <div class="hidden lg:flex absolute right-8 bottom-12 bg-ivory/95 backdrop-blur-md text-charcoal p-5 rounded-2xl border border-zari/40 shadow-royal max-w-xs items-center gap-4">
+        <div class="w-14 h-14 rounded-xl bg-maroon flex items-center justify-center shrink-0 text-zari font-serif text-xl font-bold border border-zari">
+          100%
+        </div>
+        <div>
+          <p class="font-serif text-lg font-bold text-maroon leading-tight">Silk Mark Certified</p>
+          <p class="text-xs text-charcoal-muted mt-1 leading-relaxed">Direct from master weaver clusters in Varanasi, Jaipur & Lucknow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Shop by Heritage / Craft Grid -->
+  <section id="heritage-crafts" class="py-16 sm:py-24 bg-jali-pattern border-b border-zari/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <div class="zari-divider text-xs uppercase tracking-[0.28em] text-zari-dark font-semibold mb-3">
+          Centuries of Karigari
+        </div>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-maroon">Shop by North Indian Heritage</h2>
+        <p class="text-charcoal-muted text-sm sm:text-base mt-3">
+          Every weave tells a story of royal courts, festive rituals, and generational mastery passed down through centuries.
+        </p>
+      </div>
+
+      <!-- 5-Card Heritage Craft Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <!-- Craft 1: Banarasi Weaves -->
+        <div onclick="filterByCraft('Banarasi Sarees')" class="group cursor-pointer relative rounded-2xl overflow-hidden bg-maroon-dark aspect-[3/4] shadow-md hover:shadow-royal transition-all duration-500 border border-zari/30">
+          <img 
+            src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80" 
+            onerror="this.src='https://placehold.co/600x800/6B1D2F/FAF6F0?text=Banarasi+Weaves'"
+            alt="Banarasi Weaves" 
+            class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#24060D] via-[#24060D]/30 to-transparent"></div>
+          <div class="absolute top-3 left-3">
+            <span class="px-2.5 py-1 rounded-full bg-ivory/90 text-maroon text-[10px] font-semibold uppercase tracking-wider">Varanasi, UP</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-ivory">
+            <h3 class="font-serif text-2xl font-semibold text-zari-light group-hover:text-white transition-colors">Banarasi Weaves</h3>
+            <p class="text-xs text-ivory/80 mt-1 line-clamp-2">Katan silk & Kadwa brocades woven with real gold-dipped silver zari.</p>
+            <span class="inline-flex items-center gap-1 text-xs text-zari mt-3 font-medium group-hover:translate-x-1 transition-transform">
+              Explore Weaves <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Craft 2: Lucknowi Chikankari -->
+        <div onclick="filterByCraft('Anarkalis & Suits')" class="group cursor-pointer relative rounded-2xl overflow-hidden bg-maroon-dark aspect-[3/4] shadow-md hover:shadow-royal transition-all duration-500 border border-zari/30">
+          <img 
+            src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80" 
+            onerror="this.src='https://placehold.co/600x800/8A283F/FAF6F0?text=Lucknowi+Chikankari'"
+            alt="Lucknowi Chikankari" 
+            class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#24060D] via-[#24060D]/30 to-transparent"></div>
+          <div class="absolute top-3 left-3">
+            <span class="px-2.5 py-1 rounded-full bg-ivory/90 text-maroon text-[10px] font-semibold uppercase tracking-wider">Awadh, UP</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-ivory">
+            <h3 class="font-serif text-2xl font-semibold text-zari-light group-hover:text-white transition-colors">Lucknowi Chikankari</h3>
+            <p class="text-xs text-ivory/80 mt-1 line-clamp-2">Delicate 32-stitch shadow-work embroidery on airy mulmul & georgette.</p>
+            <span class="inline-flex items-center gap-1 text-xs text-zari mt-3 font-medium group-hover:translate-x-1 transition-transform">
+              Explore Suits <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Craft 3: Rajasthani Bandhani & Leheriya -->
+        <div onclick="filterByCraft('Bridal Lehengas')" class="group cursor-pointer relative rounded-2xl overflow-hidden bg-maroon-dark aspect-[3/4] shadow-md hover:shadow-royal transition-all duration-500 border border-zari/30">
+          <img 
+            src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80" 
+            onerror="this.src='https://placehold.co/600x800/6B1D2F/FAF6F0?text=Rajasthani+Gota+Patti'"
+            alt="Rajasthani Bandhani & Gota Patti" 
+            class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#24060D] via-[#24060D]/30 to-transparent"></div>
+          <div class="absolute top-3 left-3">
+            <span class="px-2.5 py-1 rounded-full bg-ivory/90 text-maroon text-[10px] font-semibold uppercase tracking-wider">Jaipur & Jodhpur</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-ivory">
+            <h3 class="font-serif text-2xl font-semibold text-zari-light group-hover:text-white transition-colors">Bandhani & Gota Patti</h3>
+            <p class="text-xs text-ivory/80 mt-1 line-clamp-2">Heirloom tie-dye dots accented with royal Rajputana gold ribbon appliqué.</p>
+            <span class="inline-flex items-center gap-1 text-xs text-zari mt-3 font-medium group-hover:translate-x-1 transition-transform">
+              Explore Bridal <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Craft 4: Punjabi Phulkari -->
+        <div onclick="filterByCraft('Anarkalis & Suits')" class="group cursor-pointer relative rounded-2xl overflow-hidden bg-maroon-dark aspect-[3/4] shadow-md hover:shadow-royal transition-all duration-500 border border-zari/30">
+          <img 
+            src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=700&q=80" 
+            onerror="this.src='https://placehold.co/600x800/8A283F/FAF6F0?text=Punjabi+Phulkari'"
+            alt="Punjabi Phulkari" 
+            class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#24060D] via-[#24060D]/30 to-transparent"></div>
+          <div class="absolute top-3 left-3">
+            <span class="px-2.5 py-1 rounded-full bg-ivory/90 text-maroon text-[10px] font-semibold uppercase tracking-wider">Patiala, Punjab</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-ivory">
+            <h3 class="font-serif text-2xl font-semibold text-zari-light group-hover:text-white transition-colors">Punjabi Phulkari</h3>
+            <p class="text-xs text-ivory/80 mt-1 line-clamp-2">Vibrant geometric floral floss embroidery celebrating joyous harvest festivities.</p>
+            <span class="inline-flex items-center gap-1 text-xs text-zari mt-3 font-medium group-hover:translate-x-1 transition-transform">
+              Explore Festive <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Craft 5: Royal Sherwanis -->
+        <div onclick="filterByCraft(&quot;Men's Sherwanis&quot;)" class="group cursor-pointer relative rounded-2xl overflow-hidden bg-maroon-dark aspect-[3/4] shadow-md hover:shadow-royal transition-all duration-500 border border-zari/30 sm:col-span-2 lg:col-span-1">
+          <img 
+            src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=700&q=80" 
+            onerror="this.src='https://placehold.co/600x800/4D1220/FAF6F0?text=Royal+Sherwanis'"
+            alt="Royal Sherwanis" 
+            class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#24060D] via-[#24060D]/30 to-transparent"></div>
+          <div class="absolute top-3 left-3">
+            <span class="px-2.5 py-1 rounded-full bg-ivory/90 text-maroon text-[10px] font-semibold uppercase tracking-wider">Delhi & Agra</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-5 text-ivory">
+            <h3 class="font-serif text-2xl font-semibold text-zari-light group-hover:text-white transition-colors">Royal Sherwanis</h3>
+            <p class="text-xs text-ivory/80 mt-1 line-clamp-2">Structured raw silk & velvet bandhgalas adorned with hand-beaten Zardozi.</p>
+            <span class="inline-flex items-center gap-1 text-xs text-zari mt-3 font-medium group-hover:translate-x-1 transition-transform">
+              Explore Menswear <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 & 6. Interactive Product Catalog & Cards -->
+  <section id="catalog" class="py-16 sm:py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header & Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.28em] text-zari-dark font-semibold">Curated Couture</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-maroon mt-1">The Festive & Bridal Edit</h2>
+        </div>
+
+        <!-- Occasion & Sort Controls -->
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="occasion-filter" onchange="applyFilters()" class="bg-white border border-zari/40 rounded-full px-4 py-2 text-xs sm:text-sm text-charcoal font-medium focus:outline-none focus:border-maroon cursor-pointer">
+            <option value="All">Occasion: All Festivities</option>
+            <option value="Wedding & Bridal">Wedding & Bridal</option>
+            <option value="Sangeet & Mehendi">Sangeet & Mehendi</option>
+            <option value="Diwali & Puja">Diwali & Puja</option>
+          </select>
+
+          <select id="sort-select" onchange="applyFilters()" class="bg-white border border-zari/40 rounded-full px-4 py-2 text-xs sm:text-sm text-charcoal font-medium focus:outline-none focus:border-maroon cursor-pointer">
+            <option value="featured">Sort: Featured Heritage</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest Arrivals</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-4 mb-8 border-b border-zari/20" id="category-tabs">
+        <button onclick="setCategory('All')" data-cat="All" class="cat-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-maroon text-ivory shadow-sm">
+          All Creations
+        </button>
+        <button onclick="setCategory('Bridal Lehengas')" data-cat="Bridal Lehengas" class="cat-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-ivory-warm text-charcoal hover:bg-maroon/10 border border-zari/25">
+          Bridal Lehengas
+        </button>
+        <button onclick="setCategory('Anarkalis & Suits')" data-cat="Anarkalis & Suits" class="cat-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-ivory-warm text-charcoal hover:bg-maroon/10 border border-zari/25">
+          Anarkalis & Suits
+        </button>
+        <button onclick="setCategory(&quot;Men's Sherwanis&quot;)" data-cat="Men's Sherwanis" class="cat-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-ivory-warm text-charcoal hover:bg-maroon/10 border border-zari/25">
+          Men's Sherwanis
+        </button>
+        <button onclick="setCategory('Banarasi Sarees')" data-cat="Banarasi Sarees" class="cat-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-ivory-warm text-charcoal hover:bg-maroon/10 border border-zari/25">
+          Banarasi Sarees
+        </button>
+      </div>
+
+      <!-- Active Search Indicator -->
+      <div id="search-status" class="hidden mb-6 flex items-center justify-between bg-ivory-warm px-4 py-2.5 rounded-xl border border-zari/30">
+        <span class="text-sm text-charcoal">Showing results for "<strong id="search-term-display" class="text-maroon"></strong>"</span>
+        <button onclick="clearSearch()" class="text-xs text-maroon underline font-medium">Clear Search</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+        <!-- Products dynamically injected via JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-catalog" class="hidden text-center py-16 bg-ivory-warm/60 rounded-2xl border border-zari/25">
+        <i data-lucide="sparkles" class="w-10 h-10 text-zari mx-auto mb-3"></i>
+        <h3 class="font-serif text-2xl text-maroon font-semibold">No matching heirlooms found</h3>
+        <p class="text-sm text-charcoal-muted mt-1">Try resetting your category, occasion, or search filter.</p>
+        <button onclick="resetAllFilters()" class="mt-4 px-6 py-2.5 bg-maroon text-ivory rounded-full text-xs font-medium hover:bg-maroon-dark">
+          View Complete Collection
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8A. Craftsmanship Story / Artisan Spotlight Banner -->
+  <section id="artisan-story" class="py-16 sm:py-24 bg-maroon-pattern text-ivory relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Editorial Image Collage -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-zari/40 shadow-2xl aspect-[4/3]">
+            <img 
+              src="https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?auto=format&fit=crop&w=1000&q=85" 
+              onerror="this.src='https://placehold.co/900x675/4D1220/C5A059?text=Master+Karigar+Handloom'"
+              alt="Master Karigar hand-weaving Banarasi silk on wooden loom" 
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-ivory/90">
+              <span class="bg-maroon/90 px-3 py-1.5 rounded-full border border-zari/40">Madanpura Cluster, Varanasi</span>
+              <span class="font-serif italic text-zari-light text-sm">Est. 1968</span>
+            </div>
+          </div>
+          
+          <!-- Stat Pill -->
+          <div class="hidden sm:block absolute -bottom-6 -right-4 bg-ivory text-charcoal p-5 rounded-2xl border border-zari shadow-xl max-w-[220px]">
+            <p class="font-serif text-3xl font-bold text-maroon">420+ Hours</p>
+            <p class="text-xs text-charcoal-muted mt-1">Of dedicated hand-embroidery goes into every Virasat bridal lehenga.</p>
+          </div>
+        </div>
+
+        <!-- Storytelling Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 text-zari-light text-xs uppercase tracking-[0.26em] font-semibold">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>The Karigar Pledge</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight text-ivory">
+            Preserving the Sacred Rhythm of the <span class="italic text-zari-light font-normal">North Indian Handloom</span>
+          </h2>
+          <p class="text-ivory/85 text-sm sm:text-base leading-relaxed font-light">
+            At <strong class="text-zari-light font-medium">Virasat</strong>, every ensemble is co-created with third-generation <em>bunkars</em> (weavers) in Varanasi and <em>zardozi</em> masters in Lucknow and Agra. By eliminating middlemen, we ensure fair heirloom wages while bringing museum-grade textiles directly to your wardrobe.
+          </p>
+          
+          <div class="grid grid-cols-3 gap-4 pt-2 border-t border-zari/25">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-zari-light">180+</p>
+              <p class="text-xs text-ivory/75 mt-0.5">Master Artisan Families</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-zari-light">100%</p>
+              <p class="text-xs text-ivory/75 mt-0.5">Pure Mulberry & Katan Silk</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-zari-light">Zero</p>
+              <p class="text-xs text-ivory/75 mt-0.5">Powerloom Imitations</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="#catalog" class="inline-flex items-center gap-2 bg-ivory text-maroon hover:bg-zari-light hover:text-charcoal font-semibold px-6 py-3 rounded-full text-sm transition-all">
+              <span>Shop Artisan-Signed Pieces</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8B. Customer Trust Badges -->
+  <section class="py-12 bg-ivory-warm border-y border-zari/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory border border-zari/20">
+          <div class="w-11 h-11 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center shrink-0 border border-maroon/20">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-maroon">Authentic Handloom Mark</h3>
+            <p class="text-xs text-charcoal-muted mt-0.5 leading-relaxed">Certified Silk Mark & GI-tagged North Indian weaves with artisan provenance card.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory border border-zari/20">
+          <div class="w-11 h-11 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center shrink-0 border border-maroon/20">
+            <i data-lucide="scissors" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-maroon">Bespoke Custom Stitching</h3>
+            <p class="text-xs text-charcoal-muted mt-0.5 leading-relaxed">Complimentary custom blouse, lehenga waist & sherwani tailoring by master darzis.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory border border-zari/20">
+          <div class="w-11 h-11 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center shrink-0 border border-maroon/20">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-maroon">Insured Worldwide Shipping</h3>
+            <p class="text-xs text-charcoal-muted mt-0.5 leading-relaxed">Free express delivery across India & insured DHL global shipping in heirloom muslin bags.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory border border-zari/20">
+          <div class="w-11 h-11 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center shrink-0 border border-maroon/20">
+            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-maroon">Easy 7-Day Exchange</h3>
+            <p class="text-xs text-charcoal-muted mt-0.5 leading-relaxed">Hassle-free size exchanges and dedicated bridal video-consultation support.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8C. Elegant Footer -->
+  <footer class="bg-[#23080F] text-ivory/85 pt-16 pb-8 border-t-2 border-zari">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-zari/20">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-maroon flex items-center justify-center border border-zari">
+              <span class="font-serif text-zari font-bold text-lg">V</span>
+            </div>
+            <span class="font-display text-2xl font-bold tracking-[0.16em] text-ivory">VIRASAT</span>
+          </div>
+          <p class="text-xs sm:text-sm text-ivory/70 leading-relaxed max-w-sm">
+            Celebrating the regal heritage of North Indian couture. Handwoven Banarasi silks, Lucknowi Chikankari, and royal bridal ensembles crafted for generations.
+          </p>
+          <div class="text-xs text-zari-light space-y-1 pt-1">
+            <p>Flagship Ateliers: Mehrauli, New Delhi • Hazratganj, Lucknow • Godowlia, Varanasi</p>
+            <p>Concierge: +91 98110 45210 • concierge@virasatcouture.in</p>
+          </div>
+        </div>
+
+        <!-- Collections -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-serif text-lg font-semibold text-zari-light">Collections</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-ivory/75">
+            <li><a href="#catalog" onclick="filterByNav('Bridal Lehengas')" class="hover:text-zari-light transition-colors">Bridal Lehengas</a></li>
+            <li><a href="#catalog" onclick="filterByNav('Banarasi Sarees')" class="hover:text-zari-light transition-colors">Katan Banarasi Sarees</a></li>
+            <li><a href="#catalog" onclick="filterByNav('Anarkalis & Suits')" class="hover:text-zari-light transition-colors">Chikankari Anarkalis</a></li>
+            <li><a href="#catalog" onclick="filterByNav(&quot;Men's Sherwanis&quot;)" class="hover:text-zari-light transition-colors">Royal Sherwanis</a></li>
+            <li><a href="#heritage-crafts" class="hover:text-zari-light transition-colors">Phulkari Dupattas</a></li>
+          </ul>
+        </div>
+
+        <!-- Client Care -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-serif text-lg font-semibold text-zari-light">Client Concierge</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-ivory/75">
+            <li><button onclick="openSizeGuideModal()" class="hover:text-zari-light transition-colors text-left">Indian Ethnic Size & Measurement Guide</button></li>
+            <li><a href="#artisan-story" class="hover:text-zari-light transition-colors">Silk Mark Authenticity</a></li>
+            <li><a href="#catalog" class="hover:text-zari-light transition-colors">Custom Bridal Trousseau Appointments</a></li>
+            <li><a href="#catalog" class="hover:text-zari-light transition-colors">Shipping, Returns & 7-Day Exchange</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-serif text-lg font-semibold text-zari-light">Join the Royal Guild</h4>
+          <p class="text-xs text-ivory/70 leading-relaxed">
+            Receive private invitations to festive previews & enjoy <strong class="text-zari-light">10% off</strong> your first order with code <span class="font-mono text-zari-light bg-white/10 px-1.5 py-0.5 rounded">VIRASAT10</span>.
+          </p>
+          <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row lg:flex-col gap-2 pt-1">
+            <input type="email" required placeholder="Enter your email address" class="bg-white/10 border border-zari/35 rounded-full px-4 py-2.5 text-xs text-ivory placeholder:text-ivory/50 focus:outline-none focus:border-zari" />
+            <button type="submit" class="bg-zari hover:bg-zari-light text-charcoal font-semibold text-xs px-5 py-2.5 rounded-full transition-colors">
+              Subscribe for Royal Access
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/55">
+        <p>© 2026 Virasat Heritage Couture Pvt. Ltd. All Rights Reserved. Handcrafted with Pride in India.</p>
+        <div class="flex items-center gap-4">
+          <span>UPI • RuPay • Visa • Mastercard • Amex</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- QUICK VIEW & BESPOKE TAILORING MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-ivory rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-zari/40 shadow-2xl relative animate-fadeIn">
+      <!-- Close Button -->
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-ivory/90 hover:bg-maroon hover:text-ivory text-charcoal flex items-center justify-center border border-zari/30 transition-colors" aria-label="Close modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="quick-view-content" class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INDIAN ETHNIC SIZE GUIDE MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="size-guide-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-ivory rounded-2xl max-w-xl w-full p-6 sm:p-8 border border-zari/40 shadow-2xl relative">
+      <button onclick="closeSizeGuideModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-ivory-warm hover:bg-maroon hover:text-ivory flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <span class="text-[11px] uppercase tracking-[0.25em] text-zari-dark font-semibold">Virasat Atelier</span>
+      <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-maroon mt-1">Indian Ethnic Size Chart (Inches)</h3>
+      <p class="text-xs text-charcoal-muted mt-1 mb-4">All Virasat ensembles include a 2-inch internal margin for effortless future alterations.</p>
+      
+      <div class="overflow-x-auto rounded-xl border border-zari/30">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-maroon text-ivory">
+            <tr>
+              <th class="py-2.5 px-3">Size</th>
+              <th class="py-2.5 px-3">Bust / Chest</th>
+              <th class="py-2.5 px-3">Waist</th>
+              <th class="py-2.5 px-3">Hip</th>
+              <th class="py-2.5 px-3">Lehenga / Kurta Length</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zari/20 bg-white">
+            <tr><td class="py-2.5 px-3 font-semibold text-maroon">XS</td><td class="py-2.5 px-3">34"</td><td class="py-2.5 px-3">28"</td><td class="py-2.5 px-3">36"</td><td class="py-2.5 px-3">42" / 45"</td></tr>
+            <tr><td class="py-2.5 px-3 font-semibold text-maroon">S</td><td class="py-2.5 px-3">36"</td><td class="py-2.5 px-3">30"</td><td class="py-2.5 px-3">38"</td><td class="py-2.5 px-3">42" / 46"</td></tr>
+            <tr><td class="py-2.5 px-3 font-semibold text-maroon">M</td><td class="py-2.5 px-3">38"</td><td class="py-2.5 px-3">32"</td><td class="py-2.5 px-3">40"</td><td class="py-2.5 px-3">43" / 46"</td></tr>
+            <tr><td class="py-2.5 px-3 font-semibold text-maroon">L</td><td class="py-2.5 px-3">40"</td><td class="py-2.5 px-3">34"</td><td class="py-2.5 px-3">42"</td><td class="py-2.5 px-3">43" / 47"</td></tr>
+            <tr><td class="py-2.5 px-3 font-semibold text-maroon">XL</td><td class="py-2.5 px-3">42"</td><td class="py-2.5 px-3">36"</td><td class="py-2.5 px-3">44"</td><td class="py-2.5 px-3">44" / 48"</td></tr>
+            <tr class="bg-ivory-warm/70"><td class="py-2.5 px-3 font-semibold text-maroon">Custom</td><td colspan="4" class="py-2.5 px-3 text-charcoal">Our master tailor will call you within 24 hours of order for exact measurements.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- WISHLIST MODAL                                                        -->
+  <!-- ===================================================================== -->
+  <div id="wishlist-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-ivory rounded-2xl max-w-lg w-full p-6 border border-zari/40 shadow-2xl relative max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-zari/25">
+        <div class="flex items-center gap-2">
+          <i data-lucide="heart" class="w-5 h-5 text-maroon fill-maroon"></i>
+          <h3 class="font-serif text-2xl font-semibold text-maroon">Saved Heirlooms</h3>
+        </div>
+        <button onclick="toggleWishlistModal()" class="p-1.5 rounded-full hover:bg-ivory-warm">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="wishlist-items-container" class="py-4 overflow-y-auto space-y-3 flex-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. INTERACTIVE SLIDE-OUT SHOPPING BAG DRAWER                          -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden transition-opacity"></div>
+  
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full sm:w-[440px] bg-ivory shadow-2xl border-l border-zari/30 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-maroon text-ivory flex items-center justify-between border-b border-zari/30">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-zari-light"></i>
+        <h2 class="font-serif text-2xl font-semibold tracking-wide">Your Royal Bag</h2>
+        <span id="drawer-item-count" class="text-xs bg-zari text-charcoal font-bold px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <button onclick="closeCartDrawer()" class="p-1.5 rounded-full hover:bg-white/10 text-ivory transition-colors" aria-label="Close bag">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Complimentary Shipping Progress -->
+    <div class="bg-ivory-warm px-6 py-2.5 border-b border-zari/20 flex items-center gap-2 text-xs text-maroon font-medium">
+      <i data-lucide="sparkles" class="w-4 h-4 text-zari-dark shrink-0"></i>
+      <span>Complimentary Insured Pan-India Delivery & Muslin Garment Cover included.</span>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Cart Footer (Promo Code + Totals + Checkout) -->
+    <div id="cart-footer" class="border-t border-zari/30 bg-ivory-warm/80 p-6 space-y-4">
+      <!-- Promo Code Input -->
+      <div>
+        <div class="flex gap-2">
+          <input 
+            type="text" 
+            id="promo-input" 
+            placeholder="Promo code (try VIRASAT10)" 
+            class="flex-1 bg-white border border-zari/40 rounded-full px-4 py-2 text-xs uppercase tracking-wider focus:outline-none focus:border-maroon"
+          />
+          <button onclick="applyPromoCode()" class="px-4 py-2 rounded-full bg-charcoal hover:bg-maroon text-ivory text-xs font-semibold transition-colors">
+            Apply
+          </button>
+        </div>
+        <p id="promo-message" class="text-[11px] mt-1.5 hidden"></p>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="space-y-1.5 text-sm border-t border-zari/20 pt-3">
+        <div class="flex justify-between text-charcoal-muted">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-medium text-charcoal">₹0</span>
+        </div>
+        <div id="discount-row" class="hidden justify-between text-emerald-700 font-medium">
+          <span>Heritage Privilege (VIRASAT10 - 10%)</span>
+          <span id="cart-discount">-₹0</span>
+        </div>
+        <div class="flex justify-between text-charcoal-muted">
+          <span>Pan-India Insured Shipping</span>
+          <span class="text-maroon font-medium">FREE</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-maroon pt-2 border-t border-zari/25">
+          <span class="font-serif text-xl">Total Payable</span>
+          <span id="cart-total" class="text-lg">₹0</span>
+        </div>
+      </div>
+
+      <!-- Checkout CTA -->
+      <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-full bg-maroon hover:bg-maroon-dark text-ivory font-semibold text-sm shadow-royal flex items-center justify-center gap-2 transition-all">
+        <span>Proceed to Royal Checkout</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 text-zari-light"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- SIMULATED CHECKOUT MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-ivory rounded-2xl max-w-lg w-full p-6 sm:p-8 border border-zari/50 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-ivory-warm hover:bg-maroon hover:text-ivory flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Checkout Form View -->
+      <div id="checkout-form-view">
+        <div class="flex items-center gap-2 text-zari-dark text-xs uppercase tracking-widest font-semibold">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>Encrypted Royal Checkout</span>
+        </div>
+        <h3 class="font-serif text-3xl font-semibold text-maroon mt-1">Delivery & Payment</h3>
+        <p class="text-xs text-charcoal-muted mt-0.5 mb-5">Complete your order to reserve your handcrafted piece.</p>
+
+        <form onsubmit="submitOrder(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1">Full Name *</label>
+              <input type="text" required placeholder="e.g. Aarav Singhania" class="w-full bg-white border border-zari/40 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-maroon" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1">Mobile Number *</label>
+              <input type="tel" required placeholder="+91 98765 43210" class="w-full bg-white border border-zari/40 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-maroon" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-charcoal mb-1">Shipping Address *</label>
+            <input type="text" required placeholder="House/Flat No., Street, Landmark" class="w-full bg-white border border-zari/40 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-maroon" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1">City & State *</label>
+              <input type="text" required placeholder="New Delhi, DL" class="w-full bg-white border border-zari/40 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-maroon" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1">PIN Code *</label>
+              <input type="text" required placeholder="110001" class="w-full bg-white border border-zari/40 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-maroon" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-charcoal mb-1.5">Payment Method</label>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <label class="cursor-pointer border border-maroon bg-maroon/5 rounded-xl p-2.5 text-center font-medium text-maroon">
+                <input type="radio" name="payment" checked class="sr-only" />
+                UPI / QR
+              </label>
+              <label class="cursor-pointer border border-zari/40 bg-white rounded-xl p-2.5 text-center font-medium text-charcoal hover:border-maroon">
+                <input type="radio" name="payment" class="sr-only" />
+                Card / NetBanking
+              </label>
+              <label class="cursor-pointer border border-zari/40 bg-white rounded-xl p-2.5 text-center font-medium text-charcoal hover:border-maroon">
+                <input type="radio" name="payment" class="sr-only" />
+                Cash on Delivery
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-ivory-warm p-3.5 rounded-xl border border-zari/30 flex items-center justify-between">
+            <span class="text-xs font-medium text-charcoal">Amount Payable</span>
+            <span id="checkout-total-display" class="font-serif text-2xl font-bold text-maroon">₹0</span>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-maroon hover:bg-maroon-dark text-ivory font-semibold text-sm shadow-royal transition-all">
+            Confirm & Place Heritage Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Confirmation View -->
+      <div id="checkout-success-view" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-maroon text-zari-light flex items-center justify-center mx-auto border-2 border-zari shadow-gold">
+          <i data-lucide="check" class="w-8 h-8"></i>
+        </div>
+        <span class="text-xs uppercase tracking-[0.25em] text-zari-dark font-semibold">Order Confirmed</span>
+        <h3 class="font-serif text-3xl font-semibold text-maroon">Dhanyavaad! Your Heirloom is Reserved</h3>
+        <p class="text-xs sm:text-sm text-charcoal-muted max-w-md mx-auto leading-relaxed">
+          Order Reference <strong id="order-ref-number" class="text-maroon font-mono">#VRS-84920</strong> has been sent to our master atelier. If you selected custom tailoring, our senior darzi will connect with you shortly.
+        </p>
+        <div class="pt-3">
+          <button onclick="closeCheckoutModal()" class="px-7 py-3 rounded-full bg-maroon text-ivory text-xs font-semibold hover:bg-maroon-dark">
+            Continue Exploring Virasat
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Curated North Indian Ethnic Wear Product Data
+    const products = [
+      {
+        id: 'vrs-01',
+        name: 'Maharani Padmini Zardozi Bridal Lehenga',
+        category: 'Bridal Lehengas',
+        occasion: 'Wedding & Bridal',
+        craft: 'Awadhi Zardozi & Gota Patti',
+        fabric: 'Pure Mulberry Raw Silk with Double Dupatta',
+        price: 148500,
+        originalPrice: 165000,
+        badge: 'Bridal Heirloom',
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'Custom'],
+        tailoringLabel: 'Blouse & Lehenga Waist Tailoring',
+        tailoringOptions: ['Unstitched Blouse Fabric', 'Semi-Stitched (Up to 42")', 'Custom Tailored to Measure (+Free)'],
+        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x800/6B1D2F/FAF6F0?text=Maharani+Bridal+Lehenga',
+        description: 'Hand-embroidered over 420 hours by master Zardozi artisans in Lucknow. Features intricate peacock and lotus motifs in antique gold dabka, resham, and crimson raw silk.'
+      },
+      {
+        id: 'vrs-02',
+        name: 'Kashi Kadwa Katan Banarasi Silk Saree',
+        category: 'Banarasi Sarees',
+        occasion: 'Wedding & Bridal',
+        craft: 'Varanasi Kadwa Handloom',
+        fabric: '100% Pure Katan Silk & Gold-Dipped Zari',
+        price: 42900,
+        originalPrice: 48000,
+        badge: 'Silk Mark Certified',
+        sizes: ['Free Size (6.3m)'],
+        tailoringLabel: 'Blouse & Fall-Pico Option',
+        tailoringOptions: ['Unstitched Blouse + Raw Edges', 'Complimentary Fall & Pico Finish', 'Custom Tailored Designer Blouse'],
+        image: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x800/8A283F/FAF6F0?text=Kashi+Banarasi+Saree',
+        description: 'Woven on traditional pit looms in Varanasi using the labor-intensive Kadwa technique. Rich royal sindoor crimson adorned with shikargah & jangla gold zari borders.'
+      },
+      {
+        id: 'vrs-03',
+        name: 'Noor-e-Awadh Mulmul Chikankari Anarkali',
+        category: 'Anarkalis & Suits',
+        occasion: 'Diwali & Puja',
+        craft: '32-Stitch Lucknowi Chikankari',
+        fabric: 'Hand-spun Chanderi Silk & Mulmul Lining',
+        price: 24500,
+        originalPrice: null,
+        badge: 'Artisan Favorite',
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        tailoringLabel: 'Kurta Length & Sleeve Customization',
+        tailoringOptions: ['Standard Floor Length (54")', 'Ankle Length (50")', 'Custom Tailored Fit'],
+        image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x800/FAF6F0/6B1D2F?text=Lucknowi+Chikankari+Anarkali',
+        description: 'Ivory-gold 24-kali Anarkali featuring authentic Bakhiya, Phanda, and Murri hand-embroidery by women artisans of Kakori, paired with a scalloped organza dupatta.'
+      },
+      {
+        id: 'vrs-04',
+        name: 'Shahjahanabad Ivory Zardozi Sherwani Set',
+        category: "Men's Sherwanis",
+        occasion: 'Wedding & Bridal',
+        craft: 'Agra Zardozi & Resham',
+        fabric: 'Pure Tussar Raw Silk with Silk Churidar',
+        price: 68000,
+        originalPrice: 75000,
+        badge: 'Groom Couture',
+        sizes: ['S (38)', 'M (40)', 'L (42)', 'XL (44)', 'Custom'],
+        tailoringLabel: 'Sherwani & Stole Styling',
+        tailoringOptions: ['Standard Tailored Fit', 'Custom Chest & Sleeve Tailoring', 'Add Matching Zari Safa (+₹0)'],
+        image: 'https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x800/4D1220/C5A059?text=Royal+Ivory+Sherwani',
+        description: 'Regal bandhgala sherwani sculpted in raw tussar silk with delicate tone-on-tone resham and antique gold zari embroidery along the collar, cuffs, and placket.'
+      },
+      {
+        id: 'vrs-05',
+        name: 'Jodhpur Bandhani & Gota Patti Lehenga',
+        category: 'Bridal Lehengas',
+        occasion: 'Sangeet & Mehendi',
+        craft: 'Rajasthani Bandhej & Gota',
+        fabric: 'Pure Gajji Silk',
+        price: 89500,
+        originalPrice: 98000,
+        badge: 'Festive Edit',
+        sizes: ['XS', 'S', 'M', 'L', 'Custom'],
+        tailoringLabel: 'Blouse & Lehenga Tailoring',
+        tailoringOptions: ['Semi-Stitched Lehenga + Unstitched Choli', 'Custom Tailored to Measure'],
+        image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x800/6B1D2F/C5A059?text=Jodhpur+Bandhani+Lehenga',
+        description: 'Hand-tied with over 18,000 tiny Bandhani knots in Jodhpur and finished with traditional Rajasthani Gota Patti borders that shimmer effortlessly during Sangeet nights.'
+      },
+      {
+        id: 'vrs-06',
+        name: 'Patiala Bagh Phulkari Sharara Suit',
+        category: 'Anarkalis & Suits',
+        occasion: 'Sangeet & Mehendi',
+        craft: 'Authentic Patiala Phulkari',
+        fabric: 'Pure Khaddar Silk & Organza',
+        price: 31800,
+        originalPrice: 36000,
+        badge: 'Limited Edition',
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        tailoringLabel: 'Sharara & Kurti Fit',
+        tailoringOptions: ['Ready-to-Wear Standard', 'Custom Waist & Length Alteration'],
+        image: 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x800/8A283F/FAF6F0?text=Patiala+Phulkari+Sharara',
+        description: 'A joyous celebration of Punjabi heritage—deep ruby short kurti paired with flared tissue sharara pants and an heirloom hand-embroidered Bagh Phulkari dupatta.'
+      },
+      {
+        id: 'vrs-07',
+        name: 'Nawabzada Maroon Velvet Zari Bandhgala',
+        category: "Men's Sherwanis",
+        occasion: 'Wedding & Bridal',
+        craft: 'Hand-Beaten Zari & Marori',
+        fabric: 'Pure Micro-Silk Velvet',
+        price: 54900,
+        originalPrice: null,
+        badge: 'Royal Winter',
+        sizes: ['S (38)', 'M (40)', 'L (42)', 'XL (44)'],
+        tailoringLabel: 'Tailoring & Trouser Choice',
+        tailoringOptions: ['With Ivory Raw Silk Aligarhi Pants', 'With Gold Brocade Churidar', 'Custom Atelier Measurements'],
+        image: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x800/4D1220/FAF6F0?text=Maroon+Velvet+Bandhgala',
+        description: 'Tailored in sumptuous royal maroon silk velvet with intricate Mughal floral zari work on the shoulders and handcrafted antique brass buttons.'
+      },
+      {
+        id: 'vrs-08',
+        name: 'Meenakari Jangla Banarasi Tissue Saree',
+        category: 'Banarasi Sarees',
+        occasion: 'Diwali & Puja',
+        craft: 'Banarasi Meenakari Brocade',
+        fabric: 'Pure Kora Organza & Katan Zari',
+        price: 36500,
+        originalPrice: 41000,
+        badge: 'GI Tagged',
+        sizes: ['Free Size (6.3m)'],
+        tailoringLabel: 'Blouse & Finishing Option',
+        tailoringOptions: ['Complimentary Fall & Pico Finish', 'Custom Tailored Brocade Blouse'],
+        image: 'https://images.unsplash.com/photo-1610189012906-4c0aa9b9781e?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/600x800/C5A059/222222?text=Meenakari+Tissue+Saree',
+        description: 'Luminous antique gold tissue weave interlaced with jewel-toned Meenakari resham florals, feather-light yet grand enough for heirloom wedding ceremonies.'
+      }
+    ];
+
+    // 2. Application State
+    let state = {
+      category: 'All',
+      occasion: 'All',
+      sort: 'featured',
+      searchQuery: '',
+      cart: [],
+      wishlist: [],
+      promoApplied: false,
+      announcementIdx: 0
+    };
+
+    const announcements = [
+      "✦ Complimentary Pan-India Shipping & Custom Zari Tailoring on Festive Orders ✦",
+      "✦ Enjoy 10% Privilege Savings on Your First Heirloom — Use Code: VIRASAT10 ✦",
+      "✦ 100% Silk Mark Certified Handlooms Direct from Varanasi, Lucknow & Jaipur ✦"
+    ];
+
+    // Format Currency in Indian Rupees (₹)
+    function formatINR(amount) {
+      return '₹' + amount.toLocaleString('en-IN');
+    }
+
+    // 3. Announcement Bar Rotation
+    function nextAnnouncement() {
+      state.announcementIdx = (state.announcementIdx + 1) % announcements.length;
+      document.getElementById('announcement-text').textContent = announcements[state.announcementIdx];
+    }
+    function prevAnnouncement() {
+      state.announcementIdx = (state.announcementIdx - 1 + announcements.length) % announcements.length;
+      document.getElementById('announcement-text').textContent = announcements[state.announcementIdx];
+    }
+
+    // 4. Toast Notification Helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${
+        type === 'success' 
+          ? 'bg-maroon text-ivory border-zari' 
+          : 'bg-charcoal text-ivory border-zari/50'
+      }`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-zari shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // 5. Render Product Catalog
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-catalog');
+
+      let filtered = products.filter(p => {
+        const matchesCat = state.category === 'All' || p.category === state.category;
+        const matchesOcc = state.occasion === 'All' || p.occasion === state.occasion;
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchesSearch = !q || 
+          p.name.toLowerCase().includes(q) || 
+          p.craft.toLowerCase().includes(q) || 
+          p.fabric.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchesCat && matchesOcc && matchesSearch;
+      });
+
+      // Sorting
+      if (state.sort === 'price-low') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sort === 'price-high') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.sort === 'newest') {
+        filtered = [...filtered].reverse();
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const isWishlisted = state.wishlist.includes(product.id);
+        return `
+          <article class="group bg-white rounded-2xl overflow-hidden border border-zari/25 hover:border-zari shadow-sm hover:shadow-royal transition-all duration-300 flex flex-col">
+            <!-- Image Container -->
+            <div class="relative aspect-[3/4] overflow-hidden bg-ivory-warm">
+              <img 
+                src="${product.image}" 
+                onerror="this.src='${product.fallback}'"
+                alt="${product.name}" 
+                onclick="openQuickView('${product.id}')"
+                class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-700"
+              />
+              
+              <!-- Craft / Heritage Badge -->
+              <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-maroon/90 text-ivory text-[10px] font-semibold uppercase tracking-wider shadow-sm backdrop-blur-xs">
+                  ${product.badge}
+                </span>
+              </div>
+
+              <!-- Wishlist Button -->
+              <button 
+                onclick="toggleWishlist('${product.id}')" 
+                class="absolute top-3 right-3 w-9 h-9 rounded-full bg-ivory/90 hover:bg-white text-maroon flex items-center justify-center shadow-sm transition-transform hover:scale-110"
+                aria-label="Save to wishlist"
+              >
+                <i data-lucide="heart" class="w-4 h-4 ${isWishlisted ? 'fill-maroon text-maroon' : ''}"></i>
+              </button>
+
+              <!-- Quick View Hover/Tap Trigger -->
+              <div class="absolute inset-x-3 bottom-3 flex gap-2 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
+                <button 
+                  onclick="openQuickView('${product.id}')" 
+                  class="w-full py-2.5 px-3 rounded-xl bg-ivory/95 hover:bg-maroon text-charcoal hover:text-ivory text-xs font-semibold backdrop-blur-md border border-zari/40 shadow-md flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                  <span>Quick View & Tailor</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-zari-dark font-semibold">${product.craft}</p>
+                <h3 
+                  onclick="openQuickView('${product.id}')"
+                  class="font-serif text-xl font-semibold text-charcoal group-hover:text-maroon transition-colors cursor-pointer leading-snug mt-0.5 line-clamp-2"
+                >
+                  ${product.name}
+                </h3>
+                <p class="text-xs text-charcoal-muted mt-1 line-clamp-1">${product.fabric}</p>
+              </div>
+
+              <!-- Sizes Pill Row -->
+              <div class="flex flex-wrap gap-1 pt-1">
+                ${product.sizes.slice(0, 5).map(sz => `
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-ivory-warm text-charcoal-muted border border-zari/20">${sz}</span>
+                `).join('')}
+              </div>
+
+              <!-- Price & Add to Bag -->
+              <div class="pt-3 border-t border-zari/15 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-base sm:text-lg font-bold text-maroon">${formatINR(product.price)}</span>
+                  ${product.originalPrice ? `<span class="text-xs text-charcoal-muted line-through ml-1.5">${formatINR(product.originalPrice)}</span>` : ''}
+                </div>
+                <button 
+                  onclick="quickAddToCart('${product.id}')" 
+                  class="px-3.5 py-2 rounded-full bg-maroon hover:bg-maroon-dark text-ivory text-xs font-medium flex items-center gap-1.5 transition-colors shadow-xs"
+                >
+                  <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-zari-light"></i>
+                  <span>Add to Bag</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // 6. Filtering & Search Handlers
+    function setCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-maroon text-ivory shadow-sm';
+        } else {
+          btn.className = 'cat-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-ivory-warm text-charcoal hover:bg-maroon/10 border border-zari/25';
+        }
+      });
+      renderProducts();
+    }
+
+    function filterByNav(cat) {
+      setCategory(cat);
+    }
+
+    function filterByCraft(cat) {
+      setCategory(cat);
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function applyFilters() {
+      state.occasion = document.getElementById('occasion-filter').value;
+      state.sort = document.getElementById('sort-select').value;
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      const statusBox = document.getElementById('search-status');
+      const termDisplay = document.getElementById('search-term-display');
+      if (val.trim()) {
+        statusBox.classList.remove('hidden');
+        termDisplay.textContent = val;
+      } else {
+        statusBox.classList.add('hidden');
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('desktop-search').value = '';
+      document.getElementById('mobile-search').value = '';
+      document.getElementById('search-status').classList.add('hidden');
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      state.occasion = 'All';
+      state.sort = 'featured';
+      document.getElementById('occasion-filter').value = 'All';
+      document.getElementById('sort-select').value = 'featured';
+      clearSearch();
+      setCategory('All');
+    }
+
+    // 7. Quick View Modal with Custom Tailoring & Size Guide
+    let selectedModalSize = '';
+    let selectedModalTailoring = '';
+
+    function openQuickView(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      selectedModalSize = product.sizes[0];
+      selectedModalTailoring = product.tailoringOptions[0];
+
+      const modal = document.getElementById('quick-view-modal');
+      const content = document.getElementById('quick-view-content');
+
+      content.innerHTML = `
+        <div class="md:col-span-6 bg-ivory-warm relative aspect-[3/4] md:aspect-auto">
+          <img 
+            src="${product.image}" 
+            onerror="this.src='${product.fallback}'"
+            alt="${product.name}" 
+            class="w-full h-full object-cover"
+          />
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-maroon text-ivory text-xs font-semibold">
+            ${product.badge}
+          </span>
+        </div>
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-zari-dark font-semibold">
+              <span>${product.category}</span>
+              <span>•</span>
+              <span>${product.craft}</span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-maroon leading-tight">${product.name}</h2>
+            <div class="flex items-baseline gap-3">
+              <span class="text-2xl font-bold text-charcoal">${formatINR(product.price)}</span>
+              ${product.originalPrice ? `<span class="text-sm text-charcoal-muted line-through">${formatINR(product.originalPrice)}</span>` : ''}
+              <span class="text-[11px] text-emerald-700 font-medium">(Inclusive of all taxes)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-charcoal-muted leading-relaxed pt-1">${product.description}</p>
+            <div class="bg-ivory-warm p-3 rounded-xl border border-zari/25 text-xs space-y-1">
+              <p><strong class="text-maroon">Textile Composition:</strong> ${product.fabric}</p>
+              <p><strong class="text-maroon">Occasion:</strong> ${product.occasion}</p>
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-charcoal">Select Size</label>
+              <button onclick="openSizeGuideModal()" class="text-xs text-maroon underline font-medium flex items-center gap-1">
+                <i data-lucide="ruler" class="w-3.5 h-3.5"></i> Size Guide
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2" id="modal-size-pills">
+              ${product.sizes.map((sz, idx) => `
+                <button 
+                  type="button"
+                  onclick="selectModalSize(this, '${sz}')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${idx === 0 ? 'bg-maroon text-ivory border-maroon' : 'bg-white text-charcoal border-zari/40 hover:border-maroon'}"
+                >
+                  ${sz}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Custom Blouse / Kurta / Sherwani Tailoring Option -->
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal">${product.tailoringLabel}</label>
+            <select onchange="selectedModalTailoring = this.value" class="w-full bg-white border border-zari/45 rounded-xl px-3.5 py-2.5 text-xs font-medium text-charcoal focus:outline-none focus:border-maroon">
+              ${product.tailoringOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Add to Bag CTA -->
+          <div class="pt-2 flex gap-3">
+            <button 
+              onclick="addCustomizedToCart('${product.id}')" 
+              class="flex-1 py-3.5 px-6 rounded-full bg-maroon hover:bg-maroon-dark text-ivory font-semibold text-sm shadow-royal flex items-center justify-center gap-2 transition-all"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-zari-light"></i>
+              <span>Add to Royal Bag</span>
+            </button>
+            <button 
+              onclick="toggleWishlist('${product.id}'); openQuickView('${product.id}');" 
+              class="p-3.5 rounded-full border border-zari/45 hover:border-maroon text-maroon transition-colors"
+              aria-label="Wishlist"
+            >
+              <i data-lucide="heart" class="w-5 h-5 ${state.wishlist.includes(product.id) ? 'fill-maroon' : ''}"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function selectModalSize(btn, size) {
+      selectedModalSize = size;
+      document.querySelectorAll('#modal-size-pills button').forEach(b => {
+        b.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all bg-white text-charcoal border-zari/40 hover:border-maroon';
+      });
+      btn.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all bg-maroon text-ivory border-maroon';
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quick-view-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSizeGuideModal() {
+      const modal = document.getElementById('size-guide-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeSizeGuideModal() {
+      const modal = document.getElementById('size-guide-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 8. Shopping Bag Logic
+    function quickAddToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      addItemToCart(product, product.sizes[0], product.tailoringOptions[0]);
+    }
+
+    function addCustomizedToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      addItemToCart(product, selectedModalSize, selectedModalTailoring);
+      closeQuickView();
+    }
+
+    function addItemToCart(product, size, tailoring) {
+      const existingIndex = state.cart.findIndex(
+        item => item.id === product.id && item.size === size && item.tailoring === tailoring
+      );
+
+      if (existingIndex > -1) {
+        state.cart[existingIndex].qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          fallback: product.fallback,
+          size: size,
+          tailoring: tailoring,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`Added "${product.name}" to your Royal Bag`);
+      openCartDrawer();
+    }
+
+    function updateItemQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const msg = document.getElementById('promo-message');
+      msg.classList.remove('hidden');
+
+      if (code === 'VIRASAT10') {
+        state.promoApplied = true;
+        msg.textContent = '✦ Royal Privilege Applied: 10% savings unlocked!';
+        msg.className = 'text-[11px] mt-1.5 text-emerald-700 font-semibold';
+        showToast('Promo code VIRASAT10 applied!');
+      } else {
+        state.promoApplied = false;
+        msg.textContent = 'Invalid code. Try VIRASAT10 for 10% festive savings.';
+        msg.className = 'text-[11px] mt-1.5 text-maroon font-medium';
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalCount;
+      document.getElementById('drawer-item-count').textContent = totalCount;
+
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+            <div class="w-16 h-16 rounded-full bg-ivory-warm border border-zari/30 flex items-center justify-center text-zari-dark">
+              <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-maroon">Your Royal Bag is Empty</h3>
+            <p class="text-xs text-charcoal-muted max-w-xs">Discover handwoven Banarasi sarees, Chikankari anarkalis, and bridal lehengas.</p>
+            <button onclick="closeCartDrawer()" class="mt-2 px-6 py-2.5 rounded-full bg-maroon text-ivory text-xs font-semibold hover:bg-maroon-dark">
+              Explore Collection
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border border-zari/25 shadow-xs">
+          <img 
+            src="${item.image}" 
+            onerror="this.src='${item.fallback}'"
+            alt="${item.name}" 
+            class="w-20 h-24 object-cover rounded-xl shrink-0 bg-ivory-warm"
+          />
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-serif text-base font-bold text-charcoal leading-snug line-clamp-1">${item.name}</h4>
+                <button onclick="removeCartItem(${idx})" class="text-charcoal-muted hover:text-maroon p-0.5" aria-label="Remove item">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <p class="text-[11px] text-maroon font-medium mt-0.5">Size: ${item.size}</p>
+              <p class="text-[11px] text-charcoal-muted line-clamp-1">${item.tailoring}</p>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex items-center border border-zari/40 rounded-full bg-ivory-warm">
+                <button onclick="updateItemQty(${idx}, -1)" class="px-2.5 py-0.5 text-xs font-bold text-charcoal hover:text-maroon">-</button>
+                <span class="px-2 text-xs font-semibold">${item.qty}</span>
+                <button onclick="updateItemQty(${idx}, 1)" class="px-2.5 py-0.5 text-xs font-bold text-charcoal hover:text-maroon">+</button>
+              </div>
+              <span class="text-sm font-bold text-maroon">${formatINR(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Calculate Totals
+      const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const discount = state.promoApplied ? Math.round(subtotal * 0.10) : 0;
+      const finalTotal = subtotal - discount;
+
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+      const discountRow = document.getElementById('discount-row');
+      if (state.promoApplied) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('cart-discount').textContent = '-' + formatINR(discount);
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+      document.getElementById('cart-total').textContent = formatINR(finalTotal);
+      document.getElementById('checkout-total-display').textContent = formatINR(finalTotal);
+
+      lucide.createIcons();
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cart-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    }
+
+    // 9. Wishlist Logic
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      const product = products.find(p => p.id === productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast('Removed from Saved Heirlooms', 'info');
+      } else {
+        state.wishlist.push(productId);
+        showToast(`Saved "${product.name}" to Wishlist`);
+      }
+
+      const badge = document.getElementById('wishlist-badge');
+      if (state.wishlist.length > 0) {
+        badge.textContent = state.wishlist.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      renderProducts();
+      renderWishlistModal();
+    }
+
+    function toggleWishlistModal() {
+      const modal = document.getElementById('wishlist-modal');
+      if (modal.classList.contains('hidden')) {
+        renderWishlistModal();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderWishlistModal() {
+      const container = document.getElementById('wishlist-items-container');
+      if (state.wishlist.length === 0) {
+        container.innerHTML = `<p class="text-center text-sm text-charcoal-muted py-10">No saved heirlooms yet. Tap the heart icon on any creation to curate your wishlist.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const p = products.find(item => item.id === id);
+        return `
+          <div class="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-zari/25">
+            <div class="flex items-center gap-3">
+              <img src="${p.image}" onerror="this.src='${p.fallback}'" class="w-14 h-16 object-cover rounded-lg" />
+              <div>
+                <h4 class="font-serif text-base font-bold text-charcoal">${p.name}</h4>
+                <p class="text-xs font-bold text-maroon">${formatINR(p.price)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="quickAddToCart('${p.id}'); toggleWishlistModal();" class="px-3 py-1.5 rounded-full bg-maroon text-ivory text-xs font-medium">Move to Bag</button>
+              <button onclick="toggleWishlist('${p.id}')" class="p-1.5 text-charcoal-muted hover:text-maroon"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // 10. Checkout Modal Flow
+    function openCheckoutModal() {
+      closeCartDrawer();
+      document.getElementById('checkout-form-view').classList.remove('hidden');
+      document.getElementById('checkout-success-view').classList.add('hidden');
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const randomRef = '#VRS-' + Math.floor(10000 + Math.random() * 90000);
+      document.getElementById('order-ref-number').textContent = randomRef;
+      document.getElementById('checkout-form-view').classList.add('hidden');
+      document.getElementById('checkout-success-view').classList.remove('hidden');
+
+      // Reset cart after successful order
+      state.cart = [];
+      state.promoApplied = false;
+      updateCartUI();
+      lucide.createIcons();
+    }
+
+    // 11. Mobile Menu, Mobile Search & Newsletter Helpers
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function toggleMobileSearch() {
+      document.getElementById('mobile-search-bar').classList.toggle('hidden');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Welcome to the Virasat Royal Guild! Use code VIRASAT10 at checkout.');
+    }
+
+    // Initialize Storefront on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+      lucide.createIcons();
+      setInterval(nextAnnouncement, 5500);
+    });
+  </script>
+</body>
+</html>
